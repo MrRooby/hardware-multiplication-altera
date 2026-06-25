@@ -1,0 +1,246 @@
+|mnozarki
+LED0 <= pisemna_pipeline:inst5.S[0]
+KEY[3] => pisemna_pipeline:inst5.CLK
+SW0 => pisemna_pipeline:inst5.A[0]
+SW1 => pisemna_pipeline:inst5.A[1]
+SW2 => pisemna_pipeline:inst5.A[2]
+SW3 => pisemna_pipeline:inst5.A[3]
+SW4 => pisemna_pipeline:inst5.B[0]
+SW5 => pisemna_pipeline:inst5.B[1]
+SW6 => pisemna_pipeline:inst5.B[2]
+SW7 => pisemna_pipeline:inst5.B[3]
+LED2 <= pisemna_pipeline:inst5.S[2]
+LED3 <= pisemna_pipeline:inst5.S[3]
+LED4 <= pisemna_pipeline:inst5.S[4]
+LED5 <= pisemna_pipeline:inst5.S[5]
+LED6 <= pisemna_pipeline:inst5.S[6]
+LED7 <= pisemna_pipeline:inst5.S[7]
+LED1 <= pisemna_pipeline:inst5.S[1]
+LED9 <= <GND>
+SW9 => ~NO_FANOUT~
+
+
+|mnozarki|pisemna_pipeline:inst5
+S[0] <= dff_12bit:inst9.Q0
+S[1] <= dff_12bit:inst9.Q1
+S[2] <= dff_12bit:inst9.Q2
+S[3] <= Adder4Bit:inst13.s0
+S[4] <= Adder4Bit:inst13.s1
+S[5] <= Adder4Bit:inst13.s2
+S[6] <= Adder4Bit:inst13.s3
+S[7] <= Adder4Bit:inst13.c_out
+CLK => dff_12bit:inst9.clk
+CLK => dff_12bit:inst7.clk
+A[0] => dff_12bit:inst7.D8
+A[0] => AND_8x4:inst.i_0
+A[0] => AND_8x4:inst16.i_0
+A[1] => dff_12bit:inst7.D9
+A[1] => AND_8x4:inst.i_2
+A[1] => AND_8x4:inst16.i_2
+A[2] => dff_12bit:inst7.D10
+A[2] => AND_8x4:inst.i_4
+A[2] => AND_8x4:inst16.i_4
+A[3] => dff_12bit:inst7.D11
+A[3] => AND_8x4:inst.i_6
+A[3] => AND_8x4:inst16.i_6
+B[0] => AND_8x4:inst.i_1
+B[0] => AND_8x4:inst.i_3
+B[0] => AND_8x4:inst.i_5
+B[0] => AND_8x4:inst.i_7
+B[1] => AND_8x4:inst16.i_1
+B[1] => AND_8x4:inst16.i_3
+B[1] => AND_8x4:inst16.i_5
+B[1] => AND_8x4:inst16.i_7
+B[2] => dff_12bit:inst7.D6
+B[3] => dff_12bit:inst7.D7
+
+
+|mnozarki|pisemna_pipeline:inst5|dff_12bit:inst9
+clk => Q0~reg0.CLK
+clk => Q1~reg0.CLK
+clk => Q2~reg0.CLK
+clk => Q3~reg0.CLK
+clk => Q4~reg0.CLK
+clk => Q5~reg0.CLK
+clk => Q6~reg0.CLK
+clk => Q7~reg0.CLK
+clk => Q8~reg0.CLK
+clk => Q9~reg0.CLK
+clk => Q10~reg0.CLK
+clk => Q11~reg0.CLK
+D11 => Q11~reg0.DATAIN
+D10 => Q10~reg0.DATAIN
+D9 => Q9~reg0.DATAIN
+D8 => Q8~reg0.DATAIN
+D7 => Q7~reg0.DATAIN
+D6 => Q6~reg0.DATAIN
+D5 => Q5~reg0.DATAIN
+D4 => Q4~reg0.DATAIN
+D3 => Q3~reg0.DATAIN
+D2 => Q2~reg0.DATAIN
+D1 => Q1~reg0.DATAIN
+D0 => Q0~reg0.DATAIN
+Q11 <= Q11~reg0.DB_MAX_OUTPUT_PORT_TYPE
+Q10 <= Q10~reg0.DB_MAX_OUTPUT_PORT_TYPE
+Q9 <= Q9~reg0.DB_MAX_OUTPUT_PORT_TYPE
+Q8 <= Q8~reg0.DB_MAX_OUTPUT_PORT_TYPE
+Q7 <= Q7~reg0.DB_MAX_OUTPUT_PORT_TYPE
+Q6 <= Q6~reg0.DB_MAX_OUTPUT_PORT_TYPE
+Q5 <= Q5~reg0.DB_MAX_OUTPUT_PORT_TYPE
+Q4 <= Q4~reg0.DB_MAX_OUTPUT_PORT_TYPE
+Q3 <= Q3~reg0.DB_MAX_OUTPUT_PORT_TYPE
+Q2 <= Q2~reg0.DB_MAX_OUTPUT_PORT_TYPE
+Q1 <= Q1~reg0.DB_MAX_OUTPUT_PORT_TYPE
+Q0 <= Q0~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|mnozarki|pisemna_pipeline:inst5|dff_12bit:inst7
+clk => Q0~reg0.CLK
+clk => Q1~reg0.CLK
+clk => Q2~reg0.CLK
+clk => Q3~reg0.CLK
+clk => Q4~reg0.CLK
+clk => Q5~reg0.CLK
+clk => Q6~reg0.CLK
+clk => Q7~reg0.CLK
+clk => Q8~reg0.CLK
+clk => Q9~reg0.CLK
+clk => Q10~reg0.CLK
+clk => Q11~reg0.CLK
+D11 => Q11~reg0.DATAIN
+D10 => Q10~reg0.DATAIN
+D9 => Q9~reg0.DATAIN
+D8 => Q8~reg0.DATAIN
+D7 => Q7~reg0.DATAIN
+D6 => Q6~reg0.DATAIN
+D5 => Q5~reg0.DATAIN
+D4 => Q4~reg0.DATAIN
+D3 => Q3~reg0.DATAIN
+D2 => Q2~reg0.DATAIN
+D1 => Q1~reg0.DATAIN
+D0 => Q0~reg0.DATAIN
+Q11 <= Q11~reg0.DB_MAX_OUTPUT_PORT_TYPE
+Q10 <= Q10~reg0.DB_MAX_OUTPUT_PORT_TYPE
+Q9 <= Q9~reg0.DB_MAX_OUTPUT_PORT_TYPE
+Q8 <= Q8~reg0.DB_MAX_OUTPUT_PORT_TYPE
+Q7 <= Q7~reg0.DB_MAX_OUTPUT_PORT_TYPE
+Q6 <= Q6~reg0.DB_MAX_OUTPUT_PORT_TYPE
+Q5 <= Q5~reg0.DB_MAX_OUTPUT_PORT_TYPE
+Q4 <= Q4~reg0.DB_MAX_OUTPUT_PORT_TYPE
+Q3 <= Q3~reg0.DB_MAX_OUTPUT_PORT_TYPE
+Q2 <= Q2~reg0.DB_MAX_OUTPUT_PORT_TYPE
+Q1 <= Q1~reg0.DB_MAX_OUTPUT_PORT_TYPE
+Q0 <= Q0~reg0.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|mnozarki|pisemna_pipeline:inst5|Adder4Bit:inst5
+a0 => _.DATAD
+a1 => _.DATAD
+a2 => _.DATAD
+a3 => _.DATAD
+b0 => _.DATAC
+b1 => _.DATAC
+b2 => _.DATAC
+b3 => _.DATAC
+c_in => _.DATAB
+s0 <= _.SUM_OUT
+s1 <= _.SUM_OUT
+s2 <= _.SUM_OUT
+s3 <= _.SUM_OUT
+c_out <= _.SUM_OUT
+
+
+|mnozarki|pisemna_pipeline:inst5|AND_8x4:inst
+i_0 => o_0.IN0
+i_1 => o_0.IN1
+i_2 => o_1.IN0
+i_3 => o_1.IN1
+i_4 => o_2.IN0
+i_5 => o_2.IN1
+i_6 => o_3.IN0
+i_7 => o_3.IN1
+o_0 <= o_0.DB_MAX_OUTPUT_PORT_TYPE
+o_1 <= o_1.DB_MAX_OUTPUT_PORT_TYPE
+o_2 <= o_2.DB_MAX_OUTPUT_PORT_TYPE
+o_3 <= o_3.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|mnozarki|pisemna_pipeline:inst5|AND_8x4:inst16
+i_0 => o_0.IN0
+i_1 => o_0.IN1
+i_2 => o_1.IN0
+i_3 => o_1.IN1
+i_4 => o_2.IN0
+i_5 => o_2.IN1
+i_6 => o_3.IN0
+i_7 => o_3.IN1
+o_0 <= o_0.DB_MAX_OUTPUT_PORT_TYPE
+o_1 <= o_1.DB_MAX_OUTPUT_PORT_TYPE
+o_2 <= o_2.DB_MAX_OUTPUT_PORT_TYPE
+o_3 <= o_3.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|mnozarki|pisemna_pipeline:inst5|Adder4Bit:inst8
+a0 => _.DATAD
+a1 => _.DATAD
+a2 => _.DATAD
+a3 => _.DATAD
+b0 => _.DATAC
+b1 => _.DATAC
+b2 => _.DATAC
+b3 => _.DATAC
+c_in => _.DATAB
+s0 <= _.SUM_OUT
+s1 <= _.SUM_OUT
+s2 <= _.SUM_OUT
+s3 <= _.SUM_OUT
+c_out <= _.SUM_OUT
+
+
+|mnozarki|pisemna_pipeline:inst5|ANDy:inst10
+x_0 => s_0.IN0
+x_1 => s_1.IN0
+x_2 => s_2.IN0
+x_3 => s_3.IN0
+bit => s_0.IN1
+bit => s_1.IN1
+bit => s_2.IN1
+bit => s_3.IN1
+s_0 <= s_0.DB_MAX_OUTPUT_PORT_TYPE
+s_1 <= s_1.DB_MAX_OUTPUT_PORT_TYPE
+s_2 <= s_2.DB_MAX_OUTPUT_PORT_TYPE
+s_3 <= s_3.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|mnozarki|pisemna_pipeline:inst5|Adder4Bit:inst13
+a0 => _.DATAD
+a1 => _.DATAD
+a2 => _.DATAD
+a3 => _.DATAD
+b0 => _.DATAC
+b1 => _.DATAC
+b2 => _.DATAC
+b3 => _.DATAC
+c_in => _.DATAB
+s0 <= _.SUM_OUT
+s1 <= _.SUM_OUT
+s2 <= _.SUM_OUT
+s3 <= _.SUM_OUT
+c_out <= _.SUM_OUT
+
+
+|mnozarki|pisemna_pipeline:inst5|ANDy:inst12
+x_0 => s_0.IN0
+x_1 => s_1.IN0
+x_2 => s_2.IN0
+x_3 => s_3.IN0
+bit => s_0.IN1
+bit => s_1.IN1
+bit => s_2.IN1
+bit => s_3.IN1
+s_0 <= s_0.DB_MAX_OUTPUT_PORT_TYPE
+s_1 <= s_1.DB_MAX_OUTPUT_PORT_TYPE
+s_2 <= s_2.DB_MAX_OUTPUT_PORT_TYPE
+s_3 <= s_3.DB_MAX_OUTPUT_PORT_TYPE
+
+

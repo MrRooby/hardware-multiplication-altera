@@ -1,0 +1,9 @@
+module dff_12bit (
+	input [11:0] D,
+	output [11:0] Q,
+	input clk
+);
+
+always @(posedge clk) Q <= D;
+
+endmodule

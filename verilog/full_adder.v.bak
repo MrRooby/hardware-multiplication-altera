@@ -1,0 +1,7 @@
+module full_adder (
+	input a,
+	input b,
+	input c_in,
+	output s,
+	output c_out
+);

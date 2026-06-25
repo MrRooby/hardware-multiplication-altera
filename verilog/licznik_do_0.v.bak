@@ -1,0 +1,46 @@
+module Licznik_do_0 (
+    input en,          // Enable counting
+    input c,           // Clock input
+    input dir,         // Direction (1 = Up, 0 = Down)
+    
+    input [2:0] in,    // 3-bitowa magistrala wejściowa do ładowania wartości
+    input ld,          // Synchronous Load enable
+    input clr,         // Synchronous Clear/Reset
+    
+    output reg [2:0] out, // 3-bitowa magistrala wyjściowa licznika
+    output reg ovf     // Overflow / Carry output
+);
+
+    always @(posedge c) begin
+        if (clr) begin
+            out <= 3'b000;
+            ovf <= 1'b0;
+        end else if (ld) begin
+            out <= in;
+            ovf <= 1'b0;
+        end else if (en) begin
+            if (dir) begin
+                // Liczenie w górę (Up)
+                if (out == 3'b111) begin
+                    out <= 3'b000;
+                    ovf <= 1'b1; // Sygnał przepełnienia przy przejściu 7 -> 0
+                end else begin
+                    out <= out + 1'b1;
+                    ovf <= 1'b0;
+                end
+            end else begin
+                // Liczenie w dół (Down)
+                if (out == 3'b000) begin
+                    out <= 3'b111;
+                    ovf <= 1'b1; // Sygnał niedomiaru przy przejściu 0 -> 7
+                end else begin
+                    out <= out - 1'b1;
+                    ovf <= 1'b0;
+                end
+            end
+        end else begin
+            ovf <= 1'b0;
+        end
+    end
+
+endmodule
